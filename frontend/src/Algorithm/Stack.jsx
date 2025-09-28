@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { motion } from "framer-motion";
 import Navbar from "../component/navbar";
 import Footer from "../component/Footer";
+
 export default function StackVisualizer() {
   const [input, setInput] = useState("");
   const [stack, setStack] = useState([]);
@@ -183,122 +184,122 @@ while True:
 
   return (
     <>
-    <Navbar/>
-    <div className="p-6 max-w-4xl mx-auto font-sans">
-      <h1 className="text-2xl font-bold mb-4">Stack Visualizer</h1>
+      <Navbar />
+      <div className="p-6 max-w-4xl mx-auto font-sans">
+        <h1 className="text-2xl font-bold mb-4">Stack Visualizer</h1>
 
-      {/* Input Section */}
-      <div className="bg-white p-4 rounded-lg shadow mb-6">
-        <div className="flex gap-2">
-          <input
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            className="border rounded p-2 flex-1"
-            placeholder="Enter value to push"
-          />
-          <button
-            onClick={pushValue}
-            className="px-4 py-2 bg-green-600 text-white rounded"
-          >
-            Push
-          </button>
-          <button
-            onClick={popValue}
-            className="px-4 py-2 bg-red-600 text-white rounded"
-          >
-            Pop
-          </button>
+        {/* Documentation */}
+        <div className="bg-white p-4 rounded-lg shadow mb-6">
+          <h2 className="font-semibold mb-3">Documentation</h2>
+          <ul className="list-disc pl-6 space-y-2 text-sm text-gray-700">
+            <li>Stack is a linear data structure in which the operations are performed based on LIFO or FILO principle.</li>
+            <li>A collection of similar data items in which both insertion and deletion operations are performed based on LIFO or FILO principle.</li>
+            <li>In a stack, adding and removing of elements is performed at a single position which is known as "Top".</li>
+            <li>New element is added at the top of the stack and an element is removed from the top of the stack.</li>
+            <li>The insertion and deletion operations are performed based on LIFO (Last In First Out) manner.</li>
+            <li>Push operation is used to insert and pop operation is used to delete elements.</li>
+            <li>Top variable holds the index of the topmost element. Initial value is -1.</li>
+            <li>Examples: Plates stacked in a cafeteria, Books on a table one after another.</li>
+          </ul>
         </div>
-        {error && <div className="mt-2 text-red-600 text-sm">{error}</div>}
-      </div>
 
-      {/* Stack Visualization */}
-      <div className="bg-white p-4 rounded-lg shadow mb-6">
-        <h2 className="font-semibold mb-3">Stack</h2>
-        <div className="flex flex-col-reverse gap-2">
-          {stack.map((val, idx) => {
-            const isTop = idx === stack.length - 1;
-            return (
-              <motion.div
-                key={idx}
-                layout
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ type: "spring", stiffness: 200, damping: 20 }}
-                className={`w-full h-12 flex items-center justify-center border rounded 
+        {/* Input Section (moved here below Documentation) */}
+        <div className="bg-white p-4 rounded-lg shadow mb-6">
+          <div className="flex gap-2">
+            <input
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              className="border rounded p-2 flex-1"
+              placeholder="Enter value to push"
+            />
+            <button
+              onClick={pushValue}
+              className="px-4 py-2 bg-green-600 text-white rounded"
+            >
+              Push
+            </button>
+            <button
+              onClick={popValue}
+              className="px-4 py-2 bg-red-600 text-white rounded"
+            >
+              Pop
+            </button>
+          </div>
+          {error && <div className="mt-2 text-red-600 text-sm">{error}</div>}
+        </div>
+
+        {/* Stack Visualization */}
+        <div className="bg-white p-4 rounded-lg shadow mb-6">
+          <h2 className="font-semibold mb-3">Stack</h2>
+          <div className="flex flex-col-reverse gap-2">
+            {stack.map((val, idx) => {
+              const isTop = idx === stack.length - 1;
+              return (
+                <motion.div
+                  key={idx}
+                  layout
+                  initial={{ opacity: 0, y: -20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ type: "spring", stiffness: 200, damping: 20 }}
+                  className={`w-full h-12 flex items-center justify-center border rounded 
                   ${isTop ? "bg-yellow-300 border-yellow-500 shadow-lg" : "bg-gray-100 border-gray-300"}`}
-              >
-                <div className="font-medium">{val}</div>
-                {isTop && <div className="text-xs text-gray-500 ml-2">top</div>}
-              </motion.div>
-            );
-          })}
-          {stack.length === 0 && (
-            <div className="text-sm text-gray-500">Stack is empty</div>
+                >
+                  <div className="font-medium">{val}</div>
+                  {isTop && <div className="text-xs text-gray-500 ml-2">top</div>}
+                </motion.div>
+              );
+            })}
+            {stack.length === 0 && (
+              <div className="text-sm text-gray-500">Stack is empty</div>
+            )}
+          </div>
+        </div>
+
+        {/* Operations History */}
+        <div className="bg-white p-4 rounded-lg shadow mb-6">
+          <h2 className="font-semibold mb-3">Operations History</h2>
+          {steps.length === 0 && (
+            <div className="text-sm text-gray-500">No operations yet.</div>
           )}
-        </div>
-      </div>
-
-      {/* Operations History */}
-      <div className="bg-white p-4 rounded-lg shadow mb-6">
-        <h2 className="font-semibold mb-3">Operations History</h2>
-        {steps.length === 0 && (
-          <div className="text-sm text-gray-500">No operations yet.</div>
-        )}
-        <ul className="list-disc pl-6 space-y-1 text-sm text-gray-700">
-          {steps.map((step, i) => (
-            <li key={i}>
-              {step.type === "push"
-                ? `Pushed "${step.value}" onto the stack`
-                : `Popped "${step.value}" from the stack`}
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      {/* Documentation */}
-      <div className="bg-white p-4 rounded-lg shadow mb-6">
-        <h2 className="font-semibold mb-3">Documentation</h2>
-        <ul className="list-disc pl-6 space-y-2 text-sm text-gray-700">
-          <li>Stack is a linear data structure in which the operations are performed based on LIFO or FILO principle.</li>
-          <li>A collection of similar data items in which both insertion and deletion operations are performed based on LIFO or FILO principle.</li>
-          <li>In a stack, adding and removing of elements is performed at a single position which is known as "Top".</li>
-          <li>New element is added at the top of the stack and an element is removed from the top of the stack.</li>
-          <li>The insertion and deletion operations are performed based on LIFO (Last In First Out) manner.</li>
-          <li>Push operation is used to insert and pop operation is used to delete elements.</li>
-          <li>Top variable holds the index of the topmost element. Initial value is -1.</li>
-          <li>Examples: Plates stacked in a cafeteria, Books on a table one after another.</li>
-        </ul>
-      </div>
-
-      {/* Code Tabs */}
-      <div className="bg-white p-4 rounded-lg shadow">
-        <h2 className="font-semibold mb-3">Sample Code (Click Tabs)</h2>
-        <div className="border-b mb-3">
-          <nav className="flex gap-2">
-            {["c", "cpp", "java", "python"].map((lang) => (
-              <button
-                key={lang}
-                onClick={() => setActiveTab(lang)}
-                className={`px-3 py-1 rounded ${
-                  activeTab === lang
-                    ? "bg-blue-600 text-white"
-                    : "bg-gray-100"
-                }`}
-              >
-                {lang.toUpperCase()}
-              </button>
+          <ul className="list-disc pl-6 space-y-1 text-sm text-gray-700">
+            {steps.map((step, i) => (
+              <li key={i}>
+                {step.type === "push"
+                  ? `Pushed "${step.value}" onto the stack`
+                  : `Popped "${step.value}" from the stack`}
+              </li>
             ))}
-          </nav>
+          </ul>
         </div>
-        <div className="p-2 bg-gray-50 rounded">
-          <pre className="whitespace-pre-wrap text-sm overflow-x-auto">
-            <code>{codes[activeTab]}</code>
-          </pre>
+
+        {/* Code Tabs */}
+        <div className="bg-white p-4 rounded-lg shadow">
+          <h2 className="font-semibold mb-3">Sample Code (Click Tabs)</h2>
+          <div className="border-b mb-3">
+            <nav className="flex gap-2">
+              {["c", "cpp", "java", "python"].map((lang) => (
+                <button
+                  key={lang}
+                  onClick={() => setActiveTab(lang)}
+                  className={`px-3 py-1 rounded ${
+                    activeTab === lang
+                      ? "bg-blue-600 text-white"
+                      : "bg-gray-100"
+                  }`}
+                >
+                  {lang.toUpperCase()}
+                </button>
+              ))}
+            </nav>
+          </div>
+          <div className="p-2 bg-gray-50 rounded">
+            <pre className="whitespace-pre-wrap text-sm overflow-x-auto">
+              <code>{codes[activeTab]}</code>
+            </pre>
+          </div>
         </div>
       </div>
-    </div>
-    <Footer/>
+      <Footer />
     </>
   );
 }

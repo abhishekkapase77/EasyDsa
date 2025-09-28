@@ -139,6 +139,19 @@ else:
     <div className="p-6 max-w-5xl mx-auto font-sans">
       <h1 className="text-2xl font-bold mb-4">Linear Search Visualizer</h1>
 
+    {/* Documentation */}
+      <div className="bg-white p-4 rounded-lg shadow mb-6">
+        <h2 className="font-semibold mb-3">Documentation</h2>
+        <ul className="list-disc pl-6 space-y-2 text-sm text-gray-700">
+          <li>Linear search works on both sorted and unsorted arrays.</li>
+          <li>Start from the first element and compare each element with the key.</li>
+          <li>If the current element matches the key, stop the search.</li>
+          <li>If not, move to the next element.</li>
+          <li>Repeat until the element is found or the array ends.</li>
+          <li>The time complexity of linear search is O(n).</li>
+        </ul>
+      </div>
+
       {/* Input Section */}
       <div className="bg-white p-4 rounded-lg shadow mb-6">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -226,19 +239,6 @@ else:
               : "Key not found"}
           </div>
         )}
-      </div>
-
-      {/* Documentation */}
-      <div className="bg-white p-4 rounded-lg shadow mb-6">
-        <h2 className="font-semibold mb-3">Documentation</h2>
-        <ul className="list-disc pl-6 space-y-2 text-sm text-gray-700">
-          <li>Linear search works on both sorted and unsorted arrays.</li>
-          <li>Start from the first element and compare each element with the key.</li>
-          <li>If the current element matches the key, stop the search.</li>
-          <li>If not, move to the next element.</li>
-          <li>Repeat until the element is found or the array ends.</li>
-          <li>The time complexity of linear search is O(n).</li>
-        </ul>
       </div>
 
       {/* Code Tabs */}

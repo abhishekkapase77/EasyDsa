@@ -62,7 +62,7 @@ function Navbar() {
             {/* Dropdown Menu */}
             <ul
               tabIndex={0}
-              className="menu menu-sm dropdown-content mt-3 w-60 p-3 shadow-xl rounded-2xl bg-white/95 text-gray-900 border border-gray-200"
+              className="menu menu-sm dropdown-content mt-3 w-60 p-3 shadow-xl rounded-2xl bg-white/95 text-gray-900 border border-gray-200 max-h-[500px] overflow-y-auto"
             >
               <li><a href="/" className="font-semibold hover:text-cyan-600">🏠 Home</a></li>
               <li><a href="/about" className="font-semibold hover:text-cyan-600">ℹ️ About</a></li>
@@ -73,7 +73,7 @@ function Navbar() {
                   <summary className="font-semibold cursor-pointer hover:text-cyan-600">
                     🌳 Tree Traversals
                   </summary>
-                  <ul className="menu p-2">
+                  <ul className="menu p-2 max-h-40 overflow-y-auto">
                     <li><a href="/preorder">➡️ Preorder</a></li>
                     <li><a href="/inorder">↔️ Inorder</a></li>
                     <li><a href="/postorder">⬅️ Postorder</a></li>
@@ -87,7 +87,7 @@ function Navbar() {
                   <summary className="font-semibold cursor-pointer hover:text-cyan-600">
                     🔢 Sorting
                   </summary>
-                  <ul className="menu p-2">
+                  <ul className="menu p-2 max-h-40 overflow-y-auto">
                     <li><a href="/bubblesort">🫧 Bubble Sort</a></li>
                     <li><a href="/insertionsort">📥 Insertion Sort</a></li>
                     <li><a href="/selectionsort">✅ Selection Sort</a></li>
@@ -103,7 +103,7 @@ function Navbar() {
                   <summary className="font-semibold cursor-pointer hover:text-cyan-600">
                     🔍 Searching
                   </summary>
-                  <ul className="menu p-2">
+                  <ul className="menu p-2 max-h-32 overflow-y-auto">
                     <li><a href="/linearsearch">📏 Linear Search</a></li>
                     <li><a href="/binarysearch">⚖️ Binary Search</a></li>
                   </ul>
@@ -116,7 +116,7 @@ function Navbar() {
                   <summary className="font-semibold cursor-pointer hover:text-cyan-600">
                     📦 Queues
                   </summary>
-                  <ul className="menu p-2">
+                  <ul className="menu p-2 max-h-32 overflow-y-auto">
                     <li><a href="/simplequeue">Simple Queue</a></li>
                     <li><a href="/circularqueue">Circular Queue</a></li>
                     <li><a href="/priorityqueue">Priority Queue</a></li>
@@ -130,7 +130,7 @@ function Navbar() {
                   <summary className="font-semibold cursor-pointer hover:text-cyan-600">
                     🔗 Linked Lists
                   </summary>
-                  <ul className="menu p-2">
+                  <ul className="menu p-2 max-h-32 overflow-y-auto">
                     <li><a href="/singly">Singly Linked List</a></li>
                     <li><a href="/circular">Circular Linked List</a></li>
                     <li><a href="/doubly">Doubly Linked List</a></li>
@@ -141,6 +141,22 @@ function Navbar() {
               {/* Others */}
               <li><a href="/array" className="font-semibold hover:text-cyan-600">📚 Array</a></li>
               <li><a href="/stack" className="font-semibold hover:text-cyan-600">📤 Stack</a></li>
+              <li><a href="/encryptor" className="font-semibold hover:text-cyan-600">📤Encryption Decryption</a></li>
+              <li><a href="/dijkstraVisualizer" className="font-semibold hover:text-cyan-600">Dijkstra Algorithm</a></li>
+              <li><a href="/bFSVisualizer" className="font-semibold hover:text-cyan-600">BFS Algorithm</a></li>
+              <li><a href="/dFSVisualizer" className="font-semibold hover:text-cyan-600">DFS Algorithm</a></li>
+              <li><a href="/floyd_Warshall_Visualizer" className="font-semibold hover:text-cyan-600">Floyd Warshall Visualizer Algorithm</a></li>
+              <li><a href="/astar" className="font-semibold hover:text-cyan-600">Astar Algorithm</a></li>
+              <li><a href="/greedyAlgorithm" className="font-semibold hover:text-cyan-600">Greedy best first search</a></li>
+              <li><a href="/bellmanFord" className="font-semibold hover:text-cyan-600">Bellman Ford Algorithm</a></li>
+              <li><a href="/hillclimbing" className="font-semibold hover:text-cyan-600">Hill Climbing Algorithm</a></li>
+              <li><a href="/monteCarloTreeSearch" className="font-semibold hover:text-cyan-600">Monte Carlo Tree Search Algorithm</a></li>
+              <li><a href="/geneticAlgorithm" className="font-semibold hover:text-cyan-600">Genetic Algorithm</a></li>
+              <li><a href="/supportVectorMachine" className="font-semibold hover:text-cyan-600">Support Vector Machine</a></li>
+              <li><a href="/polynomials" className="font-semibold hover:text-cyan-600">Polynomials Algorithm</a></li>
+              <li><a href="/kmeans" className="font-semibold hover:text-cyan-600">Kmeans Algorithm</a></li>
+              <li><a href="/knn" className="font-semibold hover:text-cyan-600">KNN Algorithm</a></li>
+              <li><a href="/randomForest" className="font-semibold hover:text-cyan-600">Random Forest Algorithm</a></li>
             </ul>
           </div>
         </div>

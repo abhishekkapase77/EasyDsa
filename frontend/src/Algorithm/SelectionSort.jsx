@@ -165,8 +165,40 @@ export default function SelectionSortPasses() {
           🔽 Selection Sort Visualization 🔽
         </h2>
 
+        {/* Documentation Section FIRST */}
+        <div
+          style={{
+            marginTop: 20,
+            background: "#fef9c3",
+            border: "2px solid #facc15",
+            borderRadius: "8px",
+            padding: "14px",
+            lineHeight: 1.6,
+          }}
+        >
+          <h3 style={{ color: "#b45309" }}>📘 Selection Sort:</h3>
+          <ul>
+            <li>Selection sort is one of the simplest sorting algorithms.</li>
+            <li>It arranges elements in ascending or descending order.</li>
+            <li>
+              The first element is selected and compared with all remaining
+              elements.
+            </li>
+            <li>
+              If a smaller element is found, both are swapped. At the end of
+              the first pass, the smallest element is at the first position.
+            </li>
+            <li>
+              In the second pass, the second element is compared with all
+              remaining, and placed correctly.
+            </li>
+            <li>This repeats until the entire list is sorted.</li>
+            <li>In selection sort, total N-1 passes are required for N elements.</li>
+          </ul>
+        </div>
+
         {/* Controls */}
-        <div style={{ display: "flex", gap: 10, justifyContent: "center" }}>
+        <div style={{ display: "flex", gap: 10, justifyContent: "center", marginTop: 20 }}>
           <input
             type="text"
             value={input}
@@ -194,7 +226,7 @@ export default function SelectionSortPasses() {
           </button>
         </div>
 
-        {/* Passes */}
+        {/* Passes Section */}
         <div style={{ marginTop: 20 }}>
           <AnimatePresence>
             {passes.map((p, pi) => (
@@ -309,40 +341,6 @@ export default function SelectionSortPasses() {
             ))}
           </AnimatePresence>
         </div>
-
-        {/* General Explanation below passes */}
-        {passes.length > 0 && (
-          <div
-            style={{
-              marginTop: 20,
-              background: "#fef9c3",
-              border: "2px solid #facc15",
-              borderRadius: "8px",
-              padding: "14px",
-              lineHeight: 1.6,
-            }}
-          >
-            <h3 style={{ color: "#b45309" }}>📘 Selection Sort:</h3>
-            <ul>
-              <li>Selection sort is one of the simplest sorting algorithms.</li>
-              <li>It arranges elements in ascending or descending order.</li>
-              <li>
-                The first element is selected and compared with all remaining
-                elements.
-              </li>
-              <li>
-                If a smaller element is found, both are swapped. At the end of
-                the first pass, the smallest element is at the first position.
-              </li>
-              <li>
-                In the second pass, the second element is compared with all
-                remaining, and placed correctly.
-              </li>
-              <li>This repeats until the entire list is sorted.</li>
-              <li>In selection sort, total N-1 passes are required for N elements.</li>
-            </ul>
-          </div>
-        )}
 
         {/* Code Tabs */}
         <div

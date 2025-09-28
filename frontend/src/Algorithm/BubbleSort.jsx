@@ -53,122 +53,81 @@ function makeNarrationText(stepObj, passIndex, stepIndex) {
   return base + action + after;
 }
 
-// Updated About Bubble Sort
+/* Bubble Sort Info / Theory */
 const bubbleSortInfo = (
   <div>
     <p>Bubble Sort is a simple and intuitive sorting algorithm. Let's break it down step by step:</p>
     <ol>
       <li>
-        <strong>Compare Adjacent Elements:</strong>
-        <p>Start at the beginning of the array. Compare the first two elements. If the first is greater than the second, swap them.</p>
+        <strong>Compare Adjacent Elements:</strong> Start at the beginning of the array. Compare the first two elements. If the first is greater than the second, swap them.
       </li>
       <li>
-        <strong>Move to the Next Pair:</strong>
-        <p>Compare the next pair of adjacent elements. Swap if the left element is greater. Continue this until the end of the array.</p>
+        <strong>Move to the Next Pair:</strong> Compare the next pair of adjacent elements. Swap if the left element is greater. Continue until the end of the array.
       </li>
       <li>
-        <strong>Largest Element Bubbles Up:</strong>
-        <p>After the first pass, the largest element moves to the last position (like a bubble rising to the surface).</p>
+        <strong>Largest Element Bubbles Up:</strong> After the first pass, the largest element moves to the last position (like a bubble rising to the surface).
       </li>
       <li>
-        <strong>Repeat for Remaining Array:</strong>
-        <p>Ignore the last sorted element. Repeat the comparison and swap process for the remaining unsorted elements.</p>
+        <strong>Repeat for Remaining Array:</strong> Ignore the last sorted element. Repeat the process for the remaining unsorted elements.
       </li>
       <li>
-        <strong>Continue Until Sorted:</strong>
-        <p>Repeat passes until no swaps are needed. When a full pass occurs with no swaps, the array is sorted.</p>
+        <strong>Continue Until Sorted:</strong> Repeat passes until no swaps are needed. When a full pass occurs with no swaps, the array is sorted.
       </li>
       <li>
         <strong>Key Points:</strong>
         <ul>
-          <li><strong>Time Complexity:</strong> Best O(n), Average O(n²), Worst O(n²)</li>
-          <li><strong>Space Complexity:</strong> O(1), in-place algorithm</li>
-          <li><strong>Stability:</strong> Equal elements retain their relative positions</li>
-          <li><strong>Adaptive:</strong> Optimized versions can detect sorted arrays early</li>
+          <li>Time Complexity: Best O(n), Average O(n²), Worst O(n²)</li>
+          <li>Space Complexity: O(1), in-place algorithm</li>
+          <li>Stability: Equal elements retain their relative positions</li>
+          <li>Adaptive: Optimized versions can detect sorted arrays early</li>
         </ul>
       </li>
     </ol>
   </div>
 );
 
+/* Bubble Sort Code Examples */
 const codeExamples = {
-  C: `//Write a C Lang program to implement Bubble sort
+  C: `// C implementation
 #include <stdio.h>
-int main()
-{
-    int a[20],i,j,N,temp;
-    printf("\\nHow much element do you want to store on array:");
-    scanf("%d",&N);
-    printf("\\nEnter %d Array Elements:",N);
-    for(i=0;i<N;i++)
-    {       
-        scanf("%d",&a[i]);
-    }   
-    //bubble sort logic
+int main() {
+    int a[20], i, j, N, temp;
+    printf("Enter number of elements: ");
+    scanf("%d", &N);
+    printf("Enter elements: ");
+    for(i=0;i<N;i++) scanf("%d",&a[i]);
     for(i=1;i<N;i++)
-    {      
         for(j=0;j<N-i;j++)
-        {           
-            if(a[j]>a[j+1])
-            {                  
-                temp=a[j];
-                a[j]=a[j+1];                  
-                a[j+1]=temp;
-            }
-        }
-    }
-    printf("\\nYour Sorted Array Elements: ");
-    for(i=0;i<N;i++)
-    {       
-        printf("%d  ",a[i]);
-    }    
+            if(a[j]>a[j+1]) { temp=a[j]; a[j]=a[j+1]; a[j+1]=temp; }
+    printf("Sorted Array: ");
+    for(i=0;i<N;i++) printf("%d ", a[i]);
     return 0;
 }`,
-  "C++": `// C++ implementation of Bubble Sort
-#include <iostream>
+  "C++": `#include <iostream>
 using namespace std;
 int main() {
-    int n;
-    cout << "Enter number of elements: ";
-    cin >> n;
-    int a[n];
-    cout << "Enter elements: ";
-    for(int i=0;i<n;i++) cin >> a[i];
-    for(int i=0;i<n-1;i++)
-        for(int j=0;j<n-1-i;j++)
-            if(a[j]>a[j+1]) swap(a[j], a[j+1]);
-    cout << "Sorted Array: ";
+    int n; cin >> n; int a[n]; for(int i=0;i<n;i++) cin >> a[i];
+    for(int i=0;i<n-1;i++) for(int j=0;j<n-1-i;j++) if(a[j]>a[j+1]) swap(a[j], a[j+1]);
     for(int i=0;i<n;i++) cout << a[i] << " ";
 }`,
-  Java: `// Java implementation of Bubble Sort
-import java.util.Scanner;
+  Java: `import java.util.Scanner;
 class BubbleSort {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        System.out.print("Enter number of elements: ");
-        int n = sc.nextInt();
-        int[] a = new int[n];
-        System.out.println("Enter elements:");
+        int n = sc.nextInt(); int[] a = new int[n];
         for(int i=0;i<n;i++) a[i]=sc.nextInt();
-        for(int i=0;i<n-1;i++)
-            for(int j=0;j<n-1-i;j++)
-                if(a[j]>a[j+1]){
-                    int temp=a[j];
-                    a[j]=a[j+1];
-                    a[j+1]=temp;
-                }
-        System.out.print("Sorted Array: ");
+        for(int i=0;i<n-1;i++) for(int j=0;j<n-1-i;j++)
+            if(a[j]>a[j+1]) { int t=a[j]; a[j]=a[j+1]; a[j+1]=t; }
         for(int i=0;i<n;i++) System.out.print(a[i]+" ");
     }
 }`,
-  Python: `# Python implementation of Bubble Sort
-n = int(input("Enter number of elements: "))
-a = list(map(int, input("Enter elements: ").split()))
+  Python: `n = int(input())
+a = list(map(int, input().split()))
 for i in range(n-1):
     for j in range(n-1-i):
         if a[j] > a[j+1]:
             a[j], a[j+1] = a[j+1], a[j]
-print("Sorted Array:", *a)`
+print(*a)`
 };
 
 export default function BubbleSortPasses() {
@@ -185,55 +144,32 @@ export default function BubbleSortPasses() {
     setPasses(generatePasses(arr));
   };
 
-  const getDisplayArray = (stepObj) => stepObj.after;
-
   return (
     <>
-      <Navbar/>
+      <Navbar />
       <div style={{ fontFamily: "Segoe UI, sans-serif", padding: 20 }}>
-        <h2
-          style={{
-            textAlign: "center",
-            fontSize: "28px",
-            fontWeight: "bold",
-            color: "red",
-            marginBottom: "20px",
-            textShadow: "1px 1px 2px rgba(0,0,0,0.2)",
-          }}
-        >
-          ✨ Visualize Bubble Sort Step by Step ✨
-        </h2>
+        {/* Theory */}
+        <div style={{ marginBottom: 20, padding: 16, border: "2px solid #cbd5e1", borderRadius: 10, background: "#f1f5f9" }}>
+          <h2 style={{ fontSize: 24, fontWeight: "bold", marginBottom: 12 }}>📖 Bubble Sort - Theory</h2>
+          {bubbleSortInfo}
+        </div>
 
         {/* Controls */}
-        <div style={{ display: "flex", gap: 10, justifyContent: "center", marginBottom: 12 }}>
+        <div style={{ display: "flex", gap: 10, justifyContent: "center", marginBottom: 20 }}>
           <input
-            type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            style={{
-              padding: "8px",
-              fontSize: "16px",
-              border: "2px solid #4b5563",
-              borderRadius: "6px",
-              minWidth: 300,
-            }}
+            style={{ padding: 8, fontSize: 16, border: "2px solid #4b5563", borderRadius: 6, minWidth: 300 }}
           />
           <button
             onClick={handleStart}
-            style={{
-              padding: "8px 16px",
-              background: "#2563eb",
-              color: "white",
-              border: "none",
-              borderRadius: "6px",
-              fontWeight: "bold",
-            }}
+            style={{ padding: "8px 16px", background: "#2563eb", color: "white", border: "none", borderRadius: 6, fontWeight: "bold" }}
           >
             Start Sorting
           </button>
         </div>
 
-        {/* Passes */}
+        {/* Visualization */}
         <div>
           <AnimatePresence>
             {passes.map((p, pi) => (
@@ -242,95 +178,49 @@ export default function BubbleSortPasses() {
                 initial={{ opacity: 0, y: -8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.35 }}
-                style={{
-                  border: "2px solid #e5e7eb",
-                  borderRadius: "10px",
-                  padding: "12px",
-                  marginBottom: "14px",
-                  background: "#fff",
-                }}
+                style={{ border: "2px solid #e5e7eb", borderRadius: 10, padding: 12, marginBottom: 14, background: "#fff" }}
               >
                 <h3>Pass-{p.pass}</h3>
-                {p.steps.map((s, si) => {
-                  const displayArray = getDisplayArray(s);
-                  return (
-                    <motion.div
-                      key={si}
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      transition={{ duration: 0.4 }}
-                      style={{
-                        marginBottom: "12px",
-                        padding: "10px",
-                        borderRadius: "8px",
-                        background: "#f8fafc",
-                        border: "1px solid transparent",
-                      }}
-                    >
-                      <div
-                        style={{
-                          fontSize: "18px",
-                          display: "flex",
-                          gap: "12px",
-                          justifyContent: "center",
-                        }}
-                      >
-                        {displayArray.map((num, idx) => {
-                          const isComparing = idx === s.comparing[0] || idx === s.comparing[1];
-                          return (
-                            <motion.span
-                              key={idx}
-                              animate={isComparing ? { scale: [1, 1.12, 1] } : {}}
-                              transition={{ duration: 0.9, repeat: isComparing ? Infinity : 0 }}
-                              style={{
-                                padding: "8px 14px",
-                                borderRadius: "8px",
-                                background: isComparing ? "#FFD700" : "#e6eef8",
-                                fontWeight: isComparing ? 700 : 600,
-                              }}
-                            >
-                              {num}
-                            </motion.span>
-                          );
-                        })}
-                      </div>
-                      <div style={{ marginTop: 8, fontSize: 14, textAlign: "center" }}>
-                        <span>{makeNarrationText(s, pi, 0)}</span>
-                      </div>
-                    </motion.div>
-                  );
-                })}
+                {p.steps.map((s, si) => (
+                  <motion.div
+                    key={si}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ duration: 0.4 }}
+                    style={{ marginBottom: 12, padding: 10, borderRadius: 8, background: "#f8fafc" }}
+                  >
+                    <div style={{ display: "flex", gap: 12, justifyContent: "center", fontSize: 18 }}>
+                      {s.after.map((num, idx) => {
+                        const isComparing = idx === s.comparing[0] || idx === s.comparing[1];
+                        return (
+                          <motion.span
+                            key={idx}
+                            animate={isComparing ? { scale: [1, 1.12, 1] } : {}}
+                            transition={{ duration: 0.9, repeat: isComparing ? Infinity : 0 }}
+                            style={{
+                              padding: "8px 14px",
+                              borderRadius: 8,
+                              background: isComparing ? "#FFD700" : "#e6eef8",
+                              fontWeight: isComparing ? 700 : 600,
+                            }}
+                          >
+                            {num}
+                          </motion.span>
+                        );
+                      })}
+                    </div>
+                    <div style={{ marginTop: 8, fontSize: 14, textAlign: "center" }}>
+                      {makeNarrationText(s, pi, 0)}
+                    </div>
+                  </motion.div>
+                ))}
               </motion.div>
             ))}
           </AnimatePresence>
         </div>
 
-        {/* Bubble Sort Info */}
-        {passes.length > 0 && (
-          <div
-            style={{
-              marginTop: 20,
-              padding: 16,
-              border: "2px solid #cbd5e1",
-              borderRadius: 10,
-              background: "#f1f5f9",
-            }}
-          >
-            <h3>About Bubble Sort</h3>
-            {bubbleSortInfo}
-          </div>
-        )}
-
-        {/* Tab Panel for Code */}
-        <div
-          style={{
-            marginTop: 20,
-            padding: 16,
-            border: "2px solid #cbd5e1",
-            borderRadius: 10,
-            background: "#f8fafc",
-          }}
-        >
+        {/* Code Tabs */}
+        <div style={{ marginTop: 20, padding: 16, border: "2px solid #cbd5e1", borderRadius: 10, background: "#f8fafc" }}>
           <div style={{ display: "flex", gap: 10, marginBottom: 12 }}>
             {["C", "C++", "Java", "Python"].map((lang) => (
               <button
@@ -349,19 +239,12 @@ export default function BubbleSortPasses() {
               </button>
             ))}
           </div>
-          <pre
-            style={{
-              background: "#f1f5f9",
-              padding: 12,
-              borderRadius: 6,
-              overflowX: "auto",
-            }}
-          >
+          <pre style={{ background: "#f1f5f9", padding: 12, borderRadius: 6, overflowX: "auto" }}>
             {codeExamples[activeTab]}
           </pre>
         </div>
       </div>
-      <Footer/>
+      <Footer />
     </>
   );
 }

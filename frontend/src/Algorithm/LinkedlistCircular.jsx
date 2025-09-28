@@ -605,6 +605,65 @@ Note: In a circular list we stop after visiting every node once to avoid infinit
     <div className="p-6 max-w-6xl mx-auto">
       <h1 className="text-3xl font-bold mb-6">Circular Linked List Visualizer</h1>
 
+    {/* Large Documentation */}
+      <div className="mt-10 p-6 bg-white shadow-lg rounded-lg">
+        <h2 className="text-2xl font-bold mb-4">Documentation — Circular Linked List (CLL)</h2>
+
+        <p className="mb-4">
+          A <strong>Circular Linked List</strong> is a linked list in which the last node points back to the head,
+          forming a loop. Unlike a standard singly linked list, there is no <code>null</code> terminator at the tail.
+        </p>
+
+        <h3 className="text-xl font-semibold mt-4">Structure & Pointers</h3>
+        <ul className="list-disc pl-6 mb-4">
+          <li>Each node has two parts: <em>data</em> and <em>next</em> (the pointer/reference to the next node).</li>
+          <li><strong>Head:</strong> reference to the first node.</li>
+          <li><strong>Tail:</strong> the last node whose <code>next</code> points to <strong>head</strong>.</li>
+        </ul>
+
+        <h3 className="text-xl font-semibold mt-4">Operations (Summary)</h3>
+        <ul className="list-disc pl-6 mb-4">
+          <li><strong>Insert Head:</strong> add a node at the start and update tail.next to new head.</li>
+          <li><strong>Insert Tail:</strong> add a node after the current tail; set new tail.next = head.</li>
+          <li><strong>Insert at Position:</strong> traverse to position-1, adjust pointers.</li>
+          <li><strong>Delete Head:</strong> remove head; update head and tail.next appropriately.</li>
+          <li><strong>Delete Tail:</strong> remove last node and set new tail.next = head.</li>
+          <li><strong>Delete at Position:</strong> remove middle node by skipping it from previous node.</li>
+          <li><strong>Search:</strong> linear traversal comparing node values.</li>
+          <li><strong>Traverse:</strong> visit every node starting from head and stop after one full cycle.</li>
+        </ul>
+
+        <h3 className="text-xl font-semibold mt-4">Advantages</h3>
+        <ul className="list-disc pl-6 mb-4">
+          <li>Continuous traversal useful for round-robin scheduling or cyclic buffers.</li>
+          <li>Easy to loop through elements without resetting a pointer to head.</li>
+        </ul>
+
+        <h3 className="text-xl font-semibold mt-4">Disadvantages</h3>
+        <ul className="list-disc pl-6 mb-4">
+          <li>More care needed to avoid infinite loops — always stop after visiting all nodes once.</li>
+          <li>Some operations (like insert/delete at head/tail) can be less efficient if you don't store tail pointer.</li>
+        </ul>
+
+        <h3 className="text-xl font-semibold mt-4">Use-cases</h3>
+        <ul className="list-disc pl-6">
+          <li>Round-robin CPU scheduling</li>
+          <li>Implementing circular queues / buffers</li>
+          <li>Multiplayer games turn rotation</li>
+        </ul>
+
+        <h3 className="text-xl font-semibold mt-4">Complexities (typical)</h3>
+        <ul className="list-disc pl-6 mb-2">
+          <li>Search / Traverse: <strong>O(n)</strong></li>
+          <li>Insert / Delete (middle): <strong>O(n)</strong></li>
+          <li>Insert/Delete at head/tail: <strong>O(n)</strong> without tail pointer, <strong>O(1)</strong> with tail pointer</li>
+        </ul>
+
+        <p className="text-sm text-gray-600 mt-4">
+          Note: This visualizer uses a JS array for rendering and demonstration. Real linked lists manage nodes and pointers.
+        </p>
+      </div>
+
       {/* Input Fields */}
       <div className="flex gap-4 flex-wrap mb-6 items-center">
         <input
@@ -701,64 +760,7 @@ Note: In a circular list we stop after visiting every node once to avoid infinit
         </div>
       )}
 
-      {/* Large Documentation */}
-      <div className="mt-10 p-6 bg-white shadow-lg rounded-lg">
-        <h2 className="text-2xl font-bold mb-4">Documentation — Circular Linked List (CLL)</h2>
-
-        <p className="mb-4">
-          A <strong>Circular Linked List</strong> is a linked list in which the last node points back to the head,
-          forming a loop. Unlike a standard singly linked list, there is no <code>null</code> terminator at the tail.
-        </p>
-
-        <h3 className="text-xl font-semibold mt-4">Structure & Pointers</h3>
-        <ul className="list-disc pl-6 mb-4">
-          <li>Each node has two parts: <em>data</em> and <em>next</em> (the pointer/reference to the next node).</li>
-          <li><strong>Head:</strong> reference to the first node.</li>
-          <li><strong>Tail:</strong> the last node whose <code>next</code> points to <strong>head</strong>.</li>
-        </ul>
-
-        <h3 className="text-xl font-semibold mt-4">Operations (Summary)</h3>
-        <ul className="list-disc pl-6 mb-4">
-          <li><strong>Insert Head:</strong> add a node at the start and update tail.next to new head.</li>
-          <li><strong>Insert Tail:</strong> add a node after the current tail; set new tail.next = head.</li>
-          <li><strong>Insert at Position:</strong> traverse to position-1, adjust pointers.</li>
-          <li><strong>Delete Head:</strong> remove head; update head and tail.next appropriately.</li>
-          <li><strong>Delete Tail:</strong> remove last node and set new tail.next = head.</li>
-          <li><strong>Delete at Position:</strong> remove middle node by skipping it from previous node.</li>
-          <li><strong>Search:</strong> linear traversal comparing node values.</li>
-          <li><strong>Traverse:</strong> visit every node starting from head and stop after one full cycle.</li>
-        </ul>
-
-        <h3 className="text-xl font-semibold mt-4">Advantages</h3>
-        <ul className="list-disc pl-6 mb-4">
-          <li>Continuous traversal useful for round-robin scheduling or cyclic buffers.</li>
-          <li>Easy to loop through elements without resetting a pointer to head.</li>
-        </ul>
-
-        <h3 className="text-xl font-semibold mt-4">Disadvantages</h3>
-        <ul className="list-disc pl-6 mb-4">
-          <li>More care needed to avoid infinite loops — always stop after visiting all nodes once.</li>
-          <li>Some operations (like insert/delete at head/tail) can be less efficient if you don't store tail pointer.</li>
-        </ul>
-
-        <h3 className="text-xl font-semibold mt-4">Use-cases</h3>
-        <ul className="list-disc pl-6">
-          <li>Round-robin CPU scheduling</li>
-          <li>Implementing circular queues / buffers</li>
-          <li>Multiplayer games turn rotation</li>
-        </ul>
-
-        <h3 className="text-xl font-semibold mt-4">Complexities (typical)</h3>
-        <ul className="list-disc pl-6 mb-2">
-          <li>Search / Traverse: <strong>O(n)</strong></li>
-          <li>Insert / Delete (middle): <strong>O(n)</strong></li>
-          <li>Insert/Delete at head/tail: <strong>O(n)</strong> without tail pointer, <strong>O(1)</strong> with tail pointer</li>
-        </ul>
-
-        <p className="text-sm text-gray-600 mt-4">
-          Note: This visualizer uses a JS array for rendering and demonstration. Real linked lists manage nodes and pointers.
-        </p>
-      </div>
+      
 
       {/* Code Snippets (plain pre, no external dependency) */}
       <div className="mt-10">

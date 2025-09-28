@@ -308,6 +308,21 @@ while True:
     <div className="p-6 max-w-6xl mx-auto font-sans">
       <h1 className="text-2xl font-bold mb-4">Priority Queue Visualizer</h1>
 
+      {/* Documentation */}
+      <div className="bg-white p-4 rounded-lg shadow mb-6">
+        <h2 className="font-semibold mb-3">Documentation</h2>
+        <ul className="list-disc pl-6 space-y-2 text-sm text-gray-700">
+          <li>A <strong>Priority Queue</strong> is a queue where elements have priorities.</li>
+          <li>In this example, <strong>value itself = priority</strong>.</li>
+          <li>Higher number = higher priority (served first).</li>
+          <li>If equal priority → FIFO order is followed.</li>
+          <li>Front → highest priority element, Rear → last element.</li>
+          <li>Queue has fixed capacity = {MAX}.</li>
+          <li>Full queue → enqueue fails with error.</li>
+          <li>Empty queue → dequeue fails with error.</li>
+        </ul>
+      </div>
+
       {/* Input */}
       <div className="bg-white p-4 rounded-lg shadow mb-6 flex gap-2">
         <input
@@ -388,20 +403,6 @@ while True:
         </ul>
       </div>
 
-      {/* Documentation */}
-      <div className="bg-white p-4 rounded-lg shadow mb-6">
-        <h2 className="font-semibold mb-3">Documentation</h2>
-        <ul className="list-disc pl-6 space-y-2 text-sm text-gray-700">
-          <li>A <strong>Priority Queue</strong> is a queue where elements have priorities.</li>
-          <li>In this example, <strong>value itself = priority</strong>.</li>
-          <li>Higher number = higher priority (served first).</li>
-          <li>If equal priority → FIFO order is followed.</li>
-          <li>Front → highest priority element, Rear → last element.</li>
-          <li>Queue has fixed capacity = {MAX}.</li>
-          <li>Full queue → enqueue fails with error.</li>
-          <li>Empty queue → dequeue fails with error.</li>
-        </ul>
-      </div>
 
       {/* Code Snippets */}
       <div className="bg-white p-4 rounded-lg shadow">

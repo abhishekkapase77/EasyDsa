@@ -6,6 +6,7 @@ import SyntaxHighlighter from "react-syntax-highlighter";
 import { atomOneDark } from "react-syntax-highlighter/dist/esm/styles/hljs";
 import Navbar from "../component/navbar";
 import Footer from "../component/Footer";
+
 /* Generate step-by-step breakdown of Merge Sort */
 function mergeSortSteps(arr) {
   const steps = [];
@@ -220,146 +221,17 @@ export default function MergeSortTree() {
 
   return (
     <>
-    <Navbar/>
-    <div style={{ fontFamily: "Segoe UI, sans-serif", padding: 20 }}>
-      <h2 style={{ textAlign: "center", color: "#9333ea" }}>
-        🌳 Merge Sort Tree Visualization
-      </h2>
+      <Navbar />
+      <div style={{ fontFamily: "Segoe UI, sans-serif", padding: 20 }}>
+        {/* Title */}
+        <h2 style={{ textAlign: "center", color: "#9333ea" }}>
+          🌳 Merge Sort Tree Visualization
+        </h2>
 
-      {/* Input Controls */}
-      <div
-        style={{ display: "flex", gap: 10, justifyContent: "center", margin: 20 }}
-      >
-        <input
-          type="text"
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          style={{
-            padding: "8px",
-            fontSize: 16,
-            minWidth: 300,
-            border: "2px solid #4b5563",
-            borderRadius: "6px",
-          }}
-        />
-        <button
-          onClick={handleStart}
-          style={{
-            padding: "8px 16px",
-            background: "#9333ea",
-            color: "white",
-            border: "none",
-            borderRadius: 6,
-            fontWeight: "bold",
-          }}
-        >
-          Start Merge Sort
-        </button>
-      </div>
-
-      {/* Visualization */}
-      <div
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          gap: 40,
-          alignItems: "center",
-        }}
-      >
-        {steps.map((step, idx) => (
-          <motion.div
-            key={idx}
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-            style={{ textAlign: "center", maxWidth: 700 }}
-          >
-            {step.type === "split" ? (
-              <>
-                <div style={{ marginBottom: 10 }}>
-                  <strong style={{ color: "#2563eb" }}>🔹 Split Step:</strong>{" "}
-                  {step.left.join(", ")} | {step.right.join(", ")}
-                </div>
-                <div
-                  style={{
-                    display: "flex",
-                    gap: 40,
-                    justifyContent: "center",
-                  }}
-                >
-                  <div
-                    style={{
-                      border: "2px solid #2563eb",
-                      borderRadius: 8,
-                      padding: "10px 16px",
-                      background: "#e0f2fe",
-                    }}
-                  >
-                    {step.left.join(", ")}
-                  </div>
-                  <div
-                    style={{
-                      border: "2px solid #2563eb",
-                      borderRadius: 8,
-                      padding: "10px 16px",
-                      background: "#e0f2fe",
-                    }}
-                  >
-                    {step.right.join(", ")}
-                  </div>
-                </div>
-              </>
-            ) : (
-              <>
-                <div style={{ marginBottom: 10 }}>
-                  <strong style={{ color: "#16a34a" }}>✅ Merge Step:</strong>{" "}
-                  {step.left.join(", ")} + {step.right.join(", ")} →{" "}
-                  {step.merged.join(", ")}
-                </div>
-                <div
-                  style={{
-                    display: "flex",
-                    gap: 40,
-                    justifyContent: "center",
-                  }}
-                >
-                  <div
-                    style={{
-                      border: "2px solid #16a34a",
-                      borderRadius: 8,
-                      padding: "10px 16px",
-                      background: "#dcfce7",
-                    }}
-                  >
-                    {step.merged.join(", ")}
-                  </div>
-                </div>
-              </>
-            )}
-
-            {/* Detailed explanation for learners */}
-            <div
-              style={{
-                marginTop: 12,
-                background: "#f1f5f9",
-                padding: 12,
-                borderRadius: 6,
-                fontSize: "14px",
-                lineHeight: 1.5,
-                textAlign: "left",
-              }}
-            >
-              <strong>📘 Explanation:</strong> {step.explanation}
-            </div>
-          </motion.div>
-        ))}
-      </div>
-
-      {/* Documentation Section */}
-      {steps.length > 0 && (
+        {/* Documentation Section at top */}
         <div
           style={{
-            marginTop: 40,
+            marginTop: 20,
             padding: 16,
             border: "2px solid #cbd5e1",
             borderRadius: 10,
@@ -380,28 +252,161 @@ export default function MergeSortTree() {
               Single-element arrays are considered sorted.
             </li>
             <li>
-              <strong>Step 2: Merging</strong> → Starting from the smallest
-              subarrays, two sorted subarrays are merged together into a bigger
-              sorted subarray.
+              <strong>Step 2: Merging</strong> → Two sorted subarrays are merged
+              together into a bigger sorted subarray.
             </li>
             <li>
-              <strong>Step 3: Rebuilding</strong> → This process continues until
-              all subarrays are merged back into one sorted array.
+              <strong>Step 3: Rebuilding</strong> → This continues until one fully
+              sorted array is rebuilt.
             </li>
           </ul>
           <p>
-            🔑 <strong>Time Complexity:</strong> O(n log n) in all cases. <br />
-            🔑 <strong>Space Complexity:</strong> O(n) due to temporary arrays
-            during merging.
+            🔑 <strong>Time Complexity:</strong> O(n log n) <br />
+            🔑 <strong>Space Complexity:</strong> O(n)
           </p>
           <p>
-            Merge Sort is <strong>stable</strong> (preserves order of equal
-            elements) and works efficiently for large datasets, though it
-            requires extra memory compared to in-place sorting algorithms.
+            Merge Sort is <strong>stable</strong> and efficient for large datasets, but
+            it requires extra memory.
           </p>
+        </div>
 
-          {/* Tabs for code examples */}
-          <Box sx={{ marginTop: 3 }}>
+        {/* Input Controls */}
+        <div
+          style={{
+            display: "flex",
+            gap: 10,
+            justifyContent: "center",
+            margin: 20,
+          }}
+        >
+          <input
+            type="text"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            style={{
+              padding: "8px",
+              fontSize: 16,
+              minWidth: 300,
+              border: "2px solid #4b5563",
+              borderRadius: "6px",
+            }}
+          />
+          <button
+            onClick={handleStart}
+            style={{
+              padding: "8px 16px",
+              background: "#9333ea",
+              color: "white",
+              border: "none",
+              borderRadius: 6,
+              fontWeight: "bold",
+            }}
+          >
+            Start Merge Sort
+          </button>
+        </div>
+
+        {/* Visualization Section */}
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            gap: 40,
+            alignItems: "center",
+          }}
+        >
+          {steps.map((step, idx) => (
+            <motion.div
+              key={idx}
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4 }}
+              style={{ textAlign: "center", maxWidth: 700 }}
+            >
+              {step.type === "split" ? (
+                <>
+                  <div style={{ marginBottom: 10 }}>
+                    <strong style={{ color: "#2563eb" }}>🔹 Split Step:</strong>{" "}
+                    {step.left.join(", ")} | {step.right.join(", ")}
+                  </div>
+                  <div
+                    style={{
+                      display: "flex",
+                      gap: 40,
+                      justifyContent: "center",
+                    }}
+                  >
+                    <div
+                      style={{
+                        border: "2px solid #2563eb",
+                        borderRadius: 8,
+                        padding: "10px 16px",
+                        background: "#e0f2fe",
+                      }}
+                    >
+                      {step.left.join(", ")}
+                    </div>
+                    <div
+                      style={{
+                        border: "2px solid #2563eb",
+                        borderRadius: 8,
+                        padding: "10px 16px",
+                        background: "#e0f2fe",
+                      }}
+                    >
+                      {step.right.join(", ")}
+                    </div>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div style={{ marginBottom: 10 }}>
+                    <strong style={{ color: "#16a34a" }}>✅ Merge Step:</strong>{" "}
+                    {step.left.join(", ")} + {step.right.join(", ")} →{" "}
+                    {step.merged.join(", ")}
+                  </div>
+                  <div
+                    style={{
+                      display: "flex",
+                      gap: 40,
+                      justifyContent: "center",
+                    }}
+                  >
+                    <div
+                      style={{
+                        border: "2px solid #16a34a",
+                        borderRadius: 8,
+                        padding: "10px 16px",
+                        background: "#dcfce7",
+                      }}
+                    >
+                      {step.merged.join(", ")}
+                    </div>
+                  </div>
+                </>
+              )}
+
+              {/* Detailed explanation for learners */}
+              <div
+                style={{
+                  marginTop: 12,
+                  background: "#f1f5f9",
+                  padding: 12,
+                  borderRadius: 6,
+                  fontSize: "14px",
+                  lineHeight: 1.5,
+                  textAlign: "left",
+                }}
+              >
+                <strong>📘 Explanation:</strong> {step.explanation}
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Code Tabs Section - below visualization */}
+        {steps.length > 0 && (
+          <Box sx={{ marginTop: 4 }}>
             <Tabs
               value={tab}
               onChange={(e, newValue) => setTab(newValue)}
@@ -414,19 +419,14 @@ export default function MergeSortTree() {
               <Tab label="Python" value="python" />
             </Tabs>
             <Box sx={{ marginTop: 2 }}>
-              <SyntaxHighlighter
-                language={tab}
-                style={atomOneDark}
-                showLineNumbers
-              >
+              <SyntaxHighlighter language={tab} style={atomOneDark} showLineNumbers>
                 {codeExamples[tab]}
               </SyntaxHighlighter>
             </Box>
           </Box>
-        </div>
-      )}
-    </div>
-    <Footer/>
+        )}
+      </div>
+      <Footer />
     </>
   );
 }

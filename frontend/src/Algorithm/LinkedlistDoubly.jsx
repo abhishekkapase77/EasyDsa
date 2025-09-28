@@ -391,6 +391,39 @@ class DoublyLinkedList:
     <div className="p-6 max-w-6xl mx-auto space-y-6 font-sans">
       <h1 className="text-2xl font-bold">Doubly Linked List Visualizer</h1>
 
+      {/* Documentation */}
+      <div className="bg-white p-4 rounded-lg shadow">
+        <h2 className="font-semibold mb-2">Documentation — Doubly Linked List (Theory)</h2>
+        <div className="text-sm text-gray-700 space-y-2">
+          <p>
+            A <strong>doubly linked list</strong> is a sequence of nodes where each node contains:
+          </p>
+          <ul className="list-disc pl-6">
+            <li><strong>data</strong> — value stored in the node.</li>
+            <li><strong>prev</strong> — pointer/reference to the previous node (NULL for head).</li>
+            <li><strong>next</strong> — pointer/reference to the next node (NULL for tail).</li>
+          </ul>
+          <p>Because nodes have both prev and next, traversal is possible <strong>forward</strong> and <strong>backward</strong>.</p>
+
+          <p><strong>Common operations & their complexities:</strong></p>
+          <ul className="list-disc pl-6">
+            <li>Insert at head: O(1)</li>
+            <li>Insert at tail: O(1) if tail pointer exists, otherwise O(n)</li>
+            <li>Insert at position: O(n) (must traverse)</li>
+            <li>Delete head/tail: O(1) if pointers known</li>
+            <li>Delete at position: O(n)</li>
+            <li>Search by value: O(n)</li>
+          </ul>
+
+          <p><strong>Pointer-level notes for learners:</strong></p>
+          <ol className="list-decimal pl-6">
+            <li>When inserting, always update both next and prev pointers carefully to avoid breaking the chain.</li>
+            <li>When deleting, reconnect neighbors: prev.next = next and next.prev = prev, then free the node.</li>
+            <li>Edge cases: empty list, single-node list (head==tail), insert/delete at ends.</li>
+          </ol>
+        </div>
+      </div>
+
       {/* Controls */}
       <div className="bg-white p-4 rounded-lg shadow flex flex-wrap gap-3 items-center">
         <input
@@ -534,38 +567,7 @@ class DoublyLinkedList:
         )}
       </div>
 
-      {/* Documentation */}
-      <div className="bg-white p-4 rounded-lg shadow">
-        <h2 className="font-semibold mb-2">Documentation — Doubly Linked List (Theory)</h2>
-        <div className="text-sm text-gray-700 space-y-2">
-          <p>
-            A <strong>doubly linked list</strong> is a sequence of nodes where each node contains:
-          </p>
-          <ul className="list-disc pl-6">
-            <li><strong>data</strong> — value stored in the node.</li>
-            <li><strong>prev</strong> — pointer/reference to the previous node (NULL for head).</li>
-            <li><strong>next</strong> — pointer/reference to the next node (NULL for tail).</li>
-          </ul>
-          <p>Because nodes have both prev and next, traversal is possible <strong>forward</strong> and <strong>backward</strong>.</p>
-
-          <p><strong>Common operations & their complexities:</strong></p>
-          <ul className="list-disc pl-6">
-            <li>Insert at head: O(1)</li>
-            <li>Insert at tail: O(1) if tail pointer exists, otherwise O(n)</li>
-            <li>Insert at position: O(n) (must traverse)</li>
-            <li>Delete head/tail: O(1) if pointers known</li>
-            <li>Delete at position: O(n)</li>
-            <li>Search by value: O(n)</li>
-          </ul>
-
-          <p><strong>Pointer-level notes for learners:</strong></p>
-          <ol className="list-decimal pl-6">
-            <li>When inserting, always update both next and prev pointers carefully to avoid breaking the chain.</li>
-            <li>When deleting, reconnect neighbors: prev.next = next and next.prev = prev, then free the node.</li>
-            <li>Edge cases: empty list, single-node list (head==tail), insert/delete at ends.</li>
-          </ol>
-        </div>
-      </div>
+      
 
       {/* Code Tab Panel */}
       <div className="bg-white p-4 rounded-lg shadow">

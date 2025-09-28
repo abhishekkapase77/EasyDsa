@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import Navbar from "../component/navbar";
+import Navbar from "../component/Navbar";
 import Footer from "../component/Footer";
 
 // ==== BST Builder ====

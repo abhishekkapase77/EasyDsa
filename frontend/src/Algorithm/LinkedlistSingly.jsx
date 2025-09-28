@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import Navbar from "../component/navbar";
 import Footer from "../component/Footer";
+
 export default function SinglyLinkedListVisualizer() {
   const [list, setList] = useState([]);
   const [input, setInput] = useState("");
@@ -102,7 +103,7 @@ export default function SinglyLinkedListVisualizer() {
   };
 
   // -------------------------
-  // Code for tabs (C, C++, Java, Python)
+  // Code Snippets
   // -------------------------
   const codeSnippets = {
     c: `#include <stdio.h>
@@ -352,115 +353,119 @@ ll.traverse()`,
 
   return (
     <>
-    <Navbar/>
-    <div className="p-6 space-y-6 max-w-6xl mx-auto">
-      {/* Controls */}
-      <div className="flex flex-wrap gap-3 items-center">
-        <input
-          type="text"
-          className="border p-2 rounded-lg w-40"
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          placeholder="Enter value"
-        />
-        <input
-          type="number"
-          className="border p-2 rounded-lg w-24"
-          value={position}
-          onChange={(e) => setPosition(e.target.value)}
-          placeholder="Position"
-        />
-        <input
-          type="text"
-          className="border p-2 rounded-lg w-40"
-          value={searchValue}
-          onChange={(e) => setSearchValue(e.target.value)}
-          placeholder="Search value"
-        />
+      <Navbar />
 
-        <button onClick={insertHead} className="bg-blue-500 text-white px-4 py-2 rounded-lg">Insert Head</button>
-        <button onClick={insertTail} className="bg-green-500 text-white px-4 py-2 rounded-lg">Insert Tail</button>
-        <button onClick={insertAtPosition} className="bg-teal-500 text-white px-4 py-2 rounded-lg">Insert at Position</button>
-        <button onClick={deleteHead} className="bg-red-500 text-white px-4 py-2 rounded-lg">Delete Head</button>
-        <button onClick={deleteTail} className="bg-orange-500 text-white px-4 py-2 rounded-lg">Delete Tail</button>
-        <button onClick={deleteAtPosition} className="bg-purple-500 text-white px-4 py-2 rounded-lg">Delete at Position</button>
-        <button onClick={searchNode} className="bg-yellow-500 text-white px-4 py-2 rounded-lg">Search</button>
-      </div>
+      <div className="p-6 max-w-6xl mx-auto space-y-6">
+        {/* Title */}
+        <h1 className="text-3xl font-bold text-center">Singly Linked List Visualizer</h1>
 
-      {/* Visualization */}
-      <div className="flex items-center gap-6 flex-wrap mt-4">
-        {list.length === 0 ? (
-          <p className="text-gray-500 italic">Linked list is empty</p>
-        ) : (
-          list.map((node, idx) => (
-            <motion.div
-              key={idx}
-              className="flex items-center gap-2"
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-            >
-              <div className="bg-green-400 text-white px-4 py-3 rounded-lg shadow-lg flex flex-col items-center">
-                <span className="font-bold">{node}</span>
-                <span className="text-xs">Node</span>
-              </div>
-              {idx < list.length - 1 && <ArrowRight size={28} />}
-            </motion.div>
-          ))
+        {/* Documentation */}
+        <div className="bg-white p-4 rounded-lg shadow">
+          <h2 className="font-bold mb-2">📖 Documentation</h2>
+          <ul className="list-disc pl-6 space-y-2 text-sm text-gray-700">
+            <li>A <strong>Linked List</strong> is a linear data structure where each element (node) points to the next node.</li>
+            <li><strong>Head</strong> points to the first node; <strong>Tail</strong> points to the last node.</li>
+            <li>Operations include insertion (head, tail, or specific position), deletion (head, tail, specific position), and searching for a node.</li>
+            <li>Nodes dynamically allocate memory and can grow/shrink, unlike arrays.</li>
+            <li>Traversal starts from head and follows next pointers until the tail.</li>
+          </ul>
+        </div>
+
+        {/* Controls */}
+        <div className="flex flex-wrap gap-3 items-center">
+          <input
+            type="text"
+            className="border p-2 rounded-lg w-40"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            placeholder="Enter value"
+          />
+          <input
+            type="number"
+            className="border p-2 rounded-lg w-24"
+            value={position}
+            onChange={(e) => setPosition(e.target.value)}
+            placeholder="Position"
+          />
+          <input
+            type="text"
+            className="border p-2 rounded-lg w-40"
+            value={searchValue}
+            onChange={(e) => setSearchValue(e.target.value)}
+            placeholder="Search value"
+          />
+
+          <button onClick={insertHead} className="bg-blue-500 text-white px-4 py-2 rounded-lg">Insert Head</button>
+          <button onClick={insertTail} className="bg-green-500 text-white px-4 py-2 rounded-lg">Insert Tail</button>
+          <button onClick={insertAtPosition} className="bg-teal-500 text-white px-4 py-2 rounded-lg">Insert at Position</button>
+          <button onClick={deleteHead} className="bg-red-500 text-white px-4 py-2 rounded-lg">Delete Head</button>
+          <button onClick={deleteTail} className="bg-orange-500 text-white px-4 py-2 rounded-lg">Delete Tail</button>
+          <button onClick={deleteAtPosition} className="bg-purple-500 text-white px-4 py-2 rounded-lg">Delete at Position</button>
+          <button onClick={searchNode} className="bg-yellow-500 text-white px-4 py-2 rounded-lg">Search</button>
+        </div>
+
+        {/* Visualization */}
+        <div className="flex items-center gap-6 flex-wrap mt-4">
+          {list.length === 0 ? (
+            <p className="text-gray-500 italic">Linked list is empty</p>
+          ) : (
+            list.map((node, idx) => (
+              <motion.div
+                key={idx}
+                className="flex items-center gap-2"
+                initial={{ opacity: 0, y: -20 }}
+                animate={{ opacity: 1, y: 0 }}
+              >
+                <div className="bg-green-400 text-white px-4 py-3 rounded-lg shadow-lg flex flex-col items-center">
+                  <span className="font-bold">{node}</span>
+                  <span className="text-xs">Node</span>
+                </div>
+                {idx < list.length - 1 && <ArrowRight size={28} />}
+              </motion.div>
+            ))
+          )}
+        </div>
+
+        {list.length > 0 && (
+          <div className="flex gap-10 mt-4">
+            <div><b>Head →</b> {list[0]}</div>
+            <div><b>Tail →</b> {list[list.length - 1]}</div>
+          </div>
         )}
-      </div>
 
-      {/* Head & Tail */}
-      {list.length > 0 && (
-        <div className="flex gap-10 mt-4">
-          <div><b>Head →</b> {list[0]}</div>
-          <div><b>Tail →</b> {list[list.length - 1]}</div>
-        </div>
-      )}
+        {/* Explanation */}
+        {reason && (
+          <div className="bg-gray-100 p-4 rounded-lg shadow mt-6 whitespace-pre-line">
+            <h3 className="font-bold mb-2">Operation Explanation:</h3>
+            {reason}
+          </div>
+        )}
 
-      {/* Reason / Explanation */}
-      {reason && (
-        <div className="bg-gray-100 p-4 rounded-lg shadow mt-6 whitespace-pre-line">
-          <h3 className="font-bold mb-2">Operation Explanation:</h3>
-          {reason}
-        </div>
-      )}
-
-      {/* Documentation */}
-      <div className="bg-white p-4 rounded-lg shadow mt-6">
-        <h2 className="font-bold mb-2">Documentation</h2>
-        <ul className="list-disc pl-6 space-y-2 text-sm text-gray-700">
-          <li>A <strong>Linked List</strong> is a linear data structure where each element (node) points to the next node.</li>
-          <li><strong>Head</strong> points to the first node; <strong>Tail</strong> points to the last node.</li>
-          <li>Operations include insertion (head, tail, or specific position), deletion (head, tail, specific position), and searching for a node.</li>
-          <li>Nodes dynamically allocate memory and can grow/shrink, unlike arrays.</li>
-          <li>Traversal starts from head and follows next pointers until the tail.</li>
-        </ul>
-      </div>
-
-      {/* Code Tab Panel */}
-      <div className="bg-white p-4 rounded-lg shadow mt-6">
-        <h2 className="font-bold mb-2">Singly Linked List Code</h2>
-        <div className="flex gap-2 border-b mb-3">
-          {["c", "cpp", "java", "python"].map((lang) => (
-            <button
-              key={lang}
-              onClick={() => setActiveTab(lang)}
-              className={`px-3 py-1 rounded ${
-                activeTab === lang ? "bg-blue-600 text-white" : "bg-gray-100"
-              }`}
-            >
-              {lang.toUpperCase()}
-            </button>
-          ))}
-        </div>
-        <div className="p-2 bg-gray-50 rounded">
-          <pre className="whitespace-pre-wrap text-sm overflow-x-auto">
-            <code>{codeSnippets[activeTab]}</code>
-          </pre>
+        {/* Code Tabs */}
+        <div className="bg-white p-4 rounded-lg shadow mt-6">
+          <h2 className="font-bold mb-2">Singly Linked List Code</h2>
+          <div className="flex gap-2 border-b mb-3">
+            {["c", "cpp", "java", "python"].map((lang) => (
+              <button
+                key={lang}
+                onClick={() => setActiveTab(lang)}
+                className={`px-3 py-1 rounded ${
+                  activeTab === lang ? "bg-blue-600 text-white" : "bg-gray-100"
+                }`}
+              >
+                {lang.toUpperCase()}
+              </button>
+            ))}
+          </div>
+          <div className="p-2 bg-gray-50 rounded overflow-x-auto">
+            <pre className="whitespace-pre-wrap text-sm">
+              <code>{codeSnippets[activeTab]}</code>
+            </pre>
+          </div>
         </div>
       </div>
-    </div>
-    <Footer/>
-      </>
+
+      <Footer />
+    </>
   );
 }

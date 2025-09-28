@@ -24,7 +24,22 @@ import QuickSort from './Algorithm/QuickSort'
 import MergeSort from './Algorithm/MergeSort'
 import ExploreMore from './component/ExploreMore'
 
-
+import Encryptor from './Algorithm/Encryptor'
+import DijkstraVisualizer from './Algorithm/DijkstraVisualizer'
+import BFSVisualizer from './Algorithm/BFSVisualizer'
+import DFSVisualizer from './Algorithm/DFSVisualizer'
+import Floyd_Warshall_Visualizer from './Algorithm/Floyd_Warshall_Visualizer'
+import Astar from './Algorithm/A_Star'
+import GreedyAlgorithm from "./Algorithm/GreedyAlgorithm"
+import BellmanFord from "./Algorithm/BellmanFord"
+import HillClimbing from "./Algorithm/HillClimbing"
+import MonteCarloTreeSearch from "./Algorithm/MonteCarloTreeSearch"
+import GeneticAlgorithm from "./Algorithm/GeneticAlgorithm"
+import SupportVectorMachine from "./Algorithm/SupportVectorMachine"
+import Polynomials from "./Algorithm/Polynomials"
+import Kmeans from "./Algorithm/Kmeans"
+import Knn from "./Algorithm/Knn"
+import RandomForest from "./Algorithm/RandomForest"
 function App() {
   return (
    <>
@@ -57,11 +72,26 @@ function App() {
 
     <Route path="/singly" element={<LinkedlistSingly/>}/> 
     <Route path="/circular" element={<LinkedlistCircular/>}/> 
-    <Route path="/doubly" element={<LinkedlistDoubly/>}/> 
-    
+    <Route path="/doubly" element={<LinkedlistDoubly/>}/>
 
-    
+    <Route path="/encryptor" element={<Encryptor/>}/>
+    <Route path="/dijkstraVisualizer" element={<DijkstraVisualizer/>}/>
 
+    <Route path="/bFSVisualizer" element={<BFSVisualizer/>}/>
+    <Route path="/dFSVisualizer" element={<DFSVisualizer/>}/>
+    <Route path="/floyd_Warshall_Visualizer" element={<Floyd_Warshall_Visualizer/>}/>
+    <Route path="/astar" element={<Astar/>}/>
+    <Route path="/greedyAlgorithm" element={<GreedyAlgorithm/>}/>
+    <Route path="/bellmanFord" element={<BellmanFord/>}/>
+    <Route path="/hillclimbing" element={<HillClimbing/>}/>
+    <Route path="/monteCarloTreeSearch" element={<MonteCarloTreeSearch/>}/>
+    <Route path="/geneticAlgorithm" element={<GeneticAlgorithm/>}/>
+    <Route path="/supportVectorMachine" element={<SupportVectorMachine/>}/>
+    <Route path="/polynomials" element={<Polynomials/>}/>
+    <Route path="/kmeans" element={<Kmeans/>}/>
+    <Route path="/knn" element={<Knn/>}/>
+    <Route path="/randomForest" element={<RandomForest/>}/>
+    
 
    </Routes>
 

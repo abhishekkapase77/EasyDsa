@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { motion } from "framer-motion";
 import Navbar from "../component/navbar";
 import Footer from "../component/Footer";
+
 export default function QueueVisualizer() {
   const MAX = 5; // queue capacity
   const [input, setInput] = useState("");
@@ -203,127 +204,131 @@ display()`
 
   return (
     <>
-    <Navbar/>
-    <div className="p-6 max-w-5xl mx-auto font-sans">
-      <h1 className="text-2xl font-bold mb-4">Simple Queue Visualizer</h1>
+      <Navbar />
+      <div className="p-6 max-w-5xl mx-auto font-sans">
+        <h1 className="text-2xl font-bold mb-4">Simple Queue Visualizer</h1>
 
-      {/* Input Section */}
-      <div className="bg-white p-4 rounded-lg shadow mb-6 flex gap-2">
-        <input
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          className="border rounded p-2 flex-1"
-          placeholder="Enter value to enqueue"
-        />
-        <button
-          onClick={enqueue}
-          className="px-4 py-2 bg-green-600 text-white rounded"
-        >
-          Enqueue
-        </button>
-        <button
-          onClick={dequeue}
-          className="px-4 py-2 bg-red-600 text-white rounded"
-        >
-          Dequeue
-        </button>
-      </div>
-      {error && <div className="mb-6 text-red-600">{error}</div>}
-
-      {/* Queue Visualization */}
-      <div className="bg-white p-4 rounded-lg shadow mb-6">
-        <h2 className="font-semibold mb-3">Queue</h2>
-        <div className="flex gap-2 overflow-x-auto">
-          {queue.length === 0 && (
-            <div className="text-gray-500">Queue is empty</div>
-          )}
-          {queue.map((val, idx) => {
-            const isFront = idx === 0;
-            const isRear = idx === queue.length - 1;
-            return (
-              <motion.div
-                key={idx}
-                layout
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ type: "spring", stiffness: 200, damping: 20 }}
-                className={`w-16 h-16 flex flex-col items-center justify-center border rounded 
-                  ${isFront ? "bg-yellow-300 border-yellow-500 shadow-lg" : ""}
-                  ${isRear ? "bg-blue-300 border-blue-500 shadow-lg" : ""}
-                  ${!isFront && !isRear ? "bg-gray-100 border-gray-300" : ""}`}
-              >
-                <div className="text-xs text-gray-500">{idx}</div>
-                <div className="font-medium">{val}</div>
-                <div className="text-[10px] text-gray-400">
-                  {isFront ? "Front" : isRear ? "Rear" : ""}
-                </div>
-              </motion.div>
-            );
-          })}
-        </div>
-        <div className="mt-2 text-sm text-gray-600">
-          Capacity: {queue.length}/{MAX}
-        </div>
-      </div>
-
-      {/* Operations History */}
-      <div className="bg-white p-4 rounded-lg shadow mb-6">
-        <h2 className="font-semibold mb-3">Operations History</h2>
-        {steps.length === 0 && (
-          <div className="text-gray-500 text-sm">No operations yet.</div>
-        )}
-        <ul className="list-disc pl-6 space-y-1 text-sm text-gray-700">
-          {steps.map((step, i) => (
-            <li key={i}>
-              {step.type === "enqueue"
-                ? `Enqueued "${step.value}"`
-                : `Dequeued "${step.value}"`}
+        {/* Documentation (moved to top) */}
+        <div className="bg-white p-4 rounded-lg shadow mb-6">
+          <h2 className="font-semibold mb-3">Documentation</h2>
+          <ul className="list-disc pl-6 space-y-2 text-sm text-gray-700">
+            <li>Queue is a linear data structure based on FIFO (First In First Out).</li>
+            <li>Insertion happens at the rear, and deletion happens at the front.</li>
+            <li>New elements are always added at the end of the queue.</li>
+            <li>Elements are always removed from the beginning of the queue.</li>
+            <li>
+              This implementation has a <strong>fixed capacity of {MAX}</strong>.
             </li>
-          ))}
-        </ul>
-      </div>
-
-      {/* Documentation */}
-      <div className="bg-white p-4 rounded-lg shadow mb-6">
-        <h2 className="font-semibold mb-3">Documentation</h2>
-        <ul className="list-disc pl-6 space-y-2 text-sm text-gray-700">
-          <li>Queue is a linear data structure based on FIFO (First In First Out).</li>
-          <li>Insertion happens at the rear, and deletion happens at the front.</li>
-          <li>New elements are always added at the end of the queue.</li>
-          <li>Elements are always removed from the beginning of the queue.</li>
-          <li>
-            This implementation has a <strong>fixed capacity of {MAX}</strong>.
-          </li>
-          <li>
-            Real-life examples: people standing in line at a ticket counter, printer job scheduling.
-          </li>
-        </ul>
-      </div>
-
-      {/* Code Tabs */}
-      <div className="bg-white p-4 rounded-lg shadow">
-        <h2 className="font-semibold mb-3">Sample Queue Implementations</h2>
-        <div className="border-b mb-3 flex gap-2">
-          {["c", "cpp", "java", "python"].map((lang) => (
-            <button
-              key={lang}
-              onClick={() => setActiveTab(lang)}
-              className={`px-3 py-1 rounded ${
-                activeTab === lang ? "bg-blue-600 text-white" : "bg-gray-100"
-              }`}
-            >
-              {lang.toUpperCase()}
-            </button>
-          ))}
+            <li>
+              Real-life examples: people standing in line at a ticket counter, printer job scheduling.
+            </li>
+          </ul>
         </div>
-        <div className="p-2 bg-gray-50 rounded">
-          <pre className="whitespace-pre-wrap text-sm overflow-x-auto">
-            <code>{codes[activeTab]}</code>
-          </pre>
+
+        {/* Input Section */}
+        <div className="bg-white p-4 rounded-lg shadow mb-6 flex gap-2">
+          <input
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            className="border rounded p-2 flex-1"
+            placeholder="Enter value to enqueue"
+          />
+          <button
+            onClick={enqueue}
+            className="px-4 py-2 bg-green-600 text-white rounded"
+          >
+            Enqueue
+          </button>
+          <button
+            onClick={dequeue}
+            className="px-4 py-2 bg-red-600 text-white rounded"
+          >
+            Dequeue
+          </button>
+        </div>
+        {error && <div className="mb-6 text-red-600">{error}</div>}
+
+        {/* Queue Visualization */}
+        <div className="bg-white p-4 rounded-lg shadow mb-6">
+          <h2 className="font-semibold mb-3">Queue</h2>
+          <div className="flex gap-2 overflow-x-auto">
+            {queue.length === 0 && (
+              <div className="text-gray-500">Queue is empty</div>
+            )}
+            {queue.map((val, idx) => {
+              const isFront = idx === 0;
+              const isRear = idx === queue.length - 1;
+              return (
+                <motion.div
+                  key={idx}
+                  layout
+                  initial={{ opacity: 0, y: -20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ type: "spring", stiffness: 200, damping: 20 }}
+                  className={`w-16 h-16 flex flex-col items-center justify-center border rounded 
+                    ${isFront ? "bg-yellow-300 border-yellow-500 shadow-lg" : ""}
+                    ${isRear ? "bg-blue-300 border-blue-500 shadow-lg" : ""}
+                    ${
+                      !isFront && !isRear
+                        ? "bg-gray-100 border-gray-300"
+                        : ""
+                    }`}
+                >
+                  <div className="text-xs text-gray-500">{idx}</div>
+                  <div className="font-medium">{val}</div>
+                  <div className="text-[10px] text-gray-400">
+                    {isFront ? "Front" : isRear ? "Rear" : ""}
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
+          <div className="mt-2 text-sm text-gray-600">
+            Capacity: {queue.length}/{MAX}
+          </div>
+        </div>
+
+        {/* Operations History */}
+        <div className="bg-white p-4 rounded-lg shadow mb-6">
+          <h2 className="font-semibold mb-3">Operations History</h2>
+          {steps.length === 0 && (
+            <div className="text-gray-500 text-sm">No operations yet.</div>
+          )}
+          <ul className="list-disc pl-6 space-y-1 text-sm text-gray-700">
+            {steps.map((step, i) => (
+              <li key={i}>
+                {step.type === "enqueue"
+                  ? `Enqueued "${step.value}"`
+                  : `Dequeued "${step.value}"`}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Code Tabs */}
+        <div className="bg-white p-4 rounded-lg shadow">
+          <h2 className="font-semibold mb-3">Sample Queue Implementations</h2>
+          <div className="border-b mb-3 flex gap-2">
+            {["c", "cpp", "java", "python"].map((lang) => (
+              <button
+                key={lang}
+                onClick={() => setActiveTab(lang)}
+                className={`px-3 py-1 rounded ${
+                  activeTab === lang ? "bg-blue-600 text-white" : "bg-gray-100"
+                }`}
+              >
+                {lang.toUpperCase()}
+              </button>
+            ))}
+          </div>
+          <div className="p-2 bg-gray-50 rounded">
+            <pre className="whitespace-pre-wrap text-sm overflow-x-auto">
+              <code>{codes[activeTab]}</code>
+            </pre>
+          </div>
         </div>
       </div>
-    </div>
-    <Footer/>
+      <Footer />
     </>
   );
 }
