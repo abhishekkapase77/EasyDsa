@@ -512,6 +512,7 @@ inorder(root)`
                 </button>
               ))}
             </div>
+            <div className="bg-black text-green-400">
             <pre
               style={{
                 background: "#111827",
@@ -525,6 +526,7 @@ inorder(root)`
             >
               {codeSnippets[activeTab]}
             </pre>
+            </div>
           </div>
         </div>
       )}

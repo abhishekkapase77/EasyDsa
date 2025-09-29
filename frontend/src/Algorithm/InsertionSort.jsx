@@ -215,7 +215,9 @@ export default function InsertionSortPasses() {
                 style={{padding:"6px 12px", borderRadius:6, border:"none", background:activeTab===lang?"#2563eb":"#e5e7eb", color:activeTab===lang?"white":"#1f2937", fontWeight:"bold"}}>{lang}</button>
             ))}
           </div>
+          <div className="bg-black text-green-400">
           <pre style={{background:"#f1f5f9", padding:12, borderRadius:6, overflowX:"auto"}}>{insertionCodeExamples[activeTab]}</pre>
+        </div>
         </div>
 
       </div>

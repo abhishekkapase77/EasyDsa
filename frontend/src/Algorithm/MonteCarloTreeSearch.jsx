@@ -312,7 +312,7 @@ for sim in range(1, simulations+1):
             </button>
           ))}
         </div>
-        <pre className="bg-gray-100 p-4 rounded overflow-auto text-sm">
+        <pre className="bg-black text-green-400 p-4 rounded overflow-auto text-sm">
           {codeSnippets[activeTab]}
         </pre>
       </div>

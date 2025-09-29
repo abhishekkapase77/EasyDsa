@@ -49,7 +49,7 @@ function Contact() {
         <section className="bg-gradient-to-r from-indigo-500 to-purple-600 text-white py-24 px-6 md:px-20 rounded-b-3xl text-center mt-6">
           <h1 className="text-5xl md:text-6xl font-bold mb-4">Get in Touch</h1>
           <p className="text-lg md:text-xl max-w-2xl mx-auto">
-            Hi, I’m <span className="font-semibold">Sujay Bote</span>. This is the official contact page for <span className="font-semibold">DSA Portal</span>.
+            Hi, I’m <span className="font-semibold">Abhishek</span>. This is the official contact page for <span className="font-semibold">DSA Portal</span>.
           </p>
         </section>
 
@@ -63,16 +63,13 @@ function Contact() {
 
             <div className="flex items-center space-x-4 text-gray-700">
               <FaEnvelope className="text-indigo-500 text-xl" />
-              <span>email: <a href="mailto:sujaybote29@gmail.com" className="text-indigo-600 font-semibold">sujaybote29@gmail.com</a></span>
+              <span>email: <a href="mailto:abhishekkapase77@gmail.com" className="text-indigo-600 font-semibold">abhishekkapase77@gmail.com</a></span>
             </div>
             <div className="flex items-center space-x-4 text-gray-700">
               <FaPhone className="text-indigo-500 text-xl" />
-              <span>phone: <span className="font-semibold">+91 7276239759</span></span>
+              <span>phone: <span className="font-semibold">+91 7020469625</span></span>
             </div>
-            <div className="flex items-center space-x-4 text-gray-700">
-              <FaPhone className="text-indigo-500 text-xl" />
-              <span>phone: <span className="font-semibold">+91 7276709759</span></span>
-            </div>
+
             <div className="flex items-center space-x-4 text-gray-700">
               <FaMapMarkerAlt className="text-indigo-500 text-xl" />
               <span>Location: Pune, Maharashtra, India</span>

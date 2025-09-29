@@ -331,7 +331,7 @@ greedy_bfs('A', 'G', graph, heuristic)
             </button>
           ))}
         </div>
-        <pre className="bg-gray-100 p-4 rounded overflow-auto text-sm">
+        <pre className="bg-black text-green-400p-4 rounded overflow-auto text-sm">
           {codeSnippets[activeTab]}
         </pre>
       </div>

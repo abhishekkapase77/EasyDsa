@@ -343,7 +343,7 @@ for x in arr: print(x,end=" ")`
                   </button>
                 ))}
               </div>
-              <pre className="bg-gray-100 rounded-xl p-4 overflow-x-auto text-sm">
+              <pre className="bg-black text-green-400 rounded-xl p-4 overflow-x-auto text-sm">
                 <code>{codeLang && activeCodeSamples[codeLang]}</code>
               </pre>
             </div>

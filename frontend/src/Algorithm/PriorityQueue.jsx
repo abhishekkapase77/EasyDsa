@@ -422,7 +422,7 @@ while True:
             </button>
           ))}
         </div>
-        <div className="bg-gray-50 p-3 rounded overflow-x-auto">
+        <div className="bg-black text-green-400 p-3 rounded overflow-x-auto">
           <pre className="text-sm whitespace-pre-wrap">
             <code>{codes[activeTab]}</code>
           </pre>

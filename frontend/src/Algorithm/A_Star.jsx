@@ -404,7 +404,7 @@ AStar(graph,start,goal,h)
       </div>
 
       {/* Code Display */}
-      <div className="border p-4 rounded-lg bg-gray-900 text-white font-mono mt-4 whitespace-pre-wrap overflow-x-auto">
+      <div className="border p-4 rounded-lg bg-black text-green-400 font-mono mt-4 whitespace-pre-wrap overflow-x-auto">
         {programs[selectedLang]}
       </div>
     </div>

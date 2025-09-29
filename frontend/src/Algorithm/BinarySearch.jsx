@@ -363,7 +363,7 @@ else:
               ))}
             </nav>
           </div>
-          <div className="p-2 bg-gray-50 rounded">
+          <div className="p-2 bg-black text-green-400 rounded">
             <pre className="whitespace-pre-wrap text-sm overflow-x-auto">
               <code>{codes[activeTab]}</code>
             </pre>

@@ -526,10 +526,11 @@ postorder(root)`
                 </button>
               ))}
             </div>
+            
             <pre
               style={{
-                background: "#111827",
-                color: "#f9fafb",
+                background: "#000000ff",
+                color: "#17ff07fff" ,
                 padding: "20px",
                 borderRadius: "8px",
                 textAlign: "left",

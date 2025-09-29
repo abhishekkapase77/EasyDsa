@@ -386,7 +386,9 @@ dequeue(); printQueue()`
       </div>
 
       {/* Code Tabs */}
+      <div className=" </div>">
       <CodeTabs codes={codes} />
+    </div>
     </div>
     <Footer/>
     </>

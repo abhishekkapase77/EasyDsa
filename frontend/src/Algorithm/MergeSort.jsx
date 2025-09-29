@@ -418,11 +418,13 @@ export default function MergeSortTree() {
               <Tab label="Java" value="java" />
               <Tab label="Python" value="python" />
             </Tabs>
+            <div className="bg-black text-green-400">
             <Box sx={{ marginTop: 2 }}>
               <SyntaxHighlighter language={tab} style={atomOneDark} showLineNumbers>
                 {codeExamples[tab]}
               </SyntaxHighlighter>
             </Box>
+            </div>
           </Box>
         )}
       </div>

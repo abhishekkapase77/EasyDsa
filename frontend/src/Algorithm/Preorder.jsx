@@ -512,8 +512,8 @@ preorder(root)`
             </div>
             <pre
               style={{
-                background: "#111827",
-                color: "#f3f4f6",
+                background: "#000000ff",
+                color: "#17ff07ff",
                 padding: "15px",
                 borderRadius: "8px",
                 overflowX: "auto",

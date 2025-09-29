@@ -239,9 +239,11 @@ export default function BubbleSortPasses() {
               </button>
             ))}
           </div>
-          <pre style={{ background: "#f1f5f9", padding: 12, borderRadius: 6, overflowX: "auto" }}>
+          <div className="bg-black text-green-400">
+          <pre style={{ padding: 12, borderRadius: 6, overflowX: "auto" }}>
             {codeExamples[activeTab]}
           </pre>
+           </div>
         </div>
       </div>
       <Footer />

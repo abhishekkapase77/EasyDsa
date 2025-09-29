@@ -372,7 +372,8 @@ export default function SelectionSortPasses() {
           </div>
           <pre
             style={{
-              background: "#f1f5f9",
+              background: "#000000ff",
+              color:"#17ff07ff",
               padding: 12,
               borderRadius: 6,
               overflowX: "auto",

@@ -457,7 +457,7 @@ ll.traverse()`,
               </button>
             ))}
           </div>
-          <div className="p-2 bg-gray-50 rounded overflow-x-auto">
+          <div className="p-2 bg-black text-green-400 rounded overflow-x-auto">
             <pre className="whitespace-pre-wrap text-sm">
               <code>{codeSnippets[activeTab]}</code>
             </pre>
